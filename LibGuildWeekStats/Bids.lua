@@ -7,12 +7,15 @@
 --   3. As soon as a bid succeeds, all following bids are no longer evaluated.
 --      Whether they would have succeeded cannot be known.
 -- At the trader flip all unsuccessful (lost or not evaluated) bids are refunded.
+--
+-- The bid log is permanent: LibHistoire only keeps the guild history for a limited time
+-- (30 days by default), so every bid, refund and direct hire is copied into our own saved data
+-- and never pruned. A few bids per week take very little space.
 
 local lib = LibGuildWeekStats
 local internal = lib.internal
 
 local WEEK = lib.SECONDS_PER_WEEK
-local BID_RETENTION_WEEKS = 52
 -- refunds arrive shortly after the flip, so they belong to the bidding week before
 local REFUND_LOOKBACK = 6 * 3600
 -- how long after the flip we wait for refunds before deciding on a result
@@ -25,20 +28,11 @@ lib.BID_STATUS_OPEN = "open"             -- bidding is still running
 lib.BID_STATUS_PENDING = "pending"       -- flip is over, refunds not read yet
 lib.BID_STATUS_UNKNOWN = "unknown"       -- not enough data for a definite result
 
-function lib:GetBidRetentionWeeks()
-    return BID_RETENTION_WEEKS
-end
-
-function internal.GetBidRetentionStart()
-    return lib:GetCurrentWeekStart() - (BID_RETENTION_WEEKS - 1) * WEEK
-end
-
 local function GetBidLogEntry(guildData, timestamp, create)
     guildData.bidLog = guildData.bidLog or {}
     local key, startTime = lib:GetWeekKey(timestamp)
     local entry = guildData.bidLog[key]
     if not entry and create then
-        if startTime < internal.GetBidRetentionStart() - WEEK then return nil end
         entry = { start = startTime, bids = {}, refunds = {}, purchases = {} }
         guildData.bidLog[key] = entry
     end
@@ -83,15 +77,6 @@ function internal.RecordBidEvent(guildData, event, info)
     end
 end
 
-function internal.PruneBidLog(guildData)
-    if not guildData.bidLog then return end
-    local limit = internal.GetBidRetentionStart() - WEEK
-    for key, entry in pairs(guildData.bidLog) do
-        if entry.start < limit then
-            guildData.bidLog[key] = nil
-        end
-    end
-end
 
 ---------------------------------------------------------------------------
 -- Analysis
@@ -260,17 +245,18 @@ local function NewTraderStats(name)
         fullName = name,
         location = location or place,
         bids = 0, won = 0, lost = 0, notEvaluated = 0, open = 0, unknown = 0,
-        totalBid = 0, maxBid = 0, minWon = nil, maxWon = nil, maxLost = nil,
-        lastBidTime = 0, wonCost = 0, purchases = 0,
+        -- only bids with a known result say something about the price
+        minWon = nil, maxWon = nil, maxLost = nil,
+        lastBidTime = 0,
     }
 end
 
---- Complete bid analysis of a guild.
---- @return table { weeks = { ... newest first }, traders = { ... by number of bids }, totals = {...} }
+--- Complete bid analysis of a guild over the whole recorded history.
+--- @return table { weeks = { ... newest first }, traders = { ... by number of bids }, totals = {...}, firstWeekStart = timestamp|nil }
 function lib:GetBidAnalysis(guildId)
     local guildData = internal.GetGuildData(guildId, false)
     local result = { weeks = {}, traders = {}, totals = {
-        bids = 0, won = 0, lost = 0, notEvaluated = 0, totalBid = 0, totalCost = 0, weeksWithBids = 0, weeksWon = 0,
+        bids = 0, won = 0, lost = 0, notEvaluated = 0, totalCost = 0, weeksWithBids = 0, weeksWon = 0,
     } }
     if not guildData or not guildData.bidLog then return result end
 
@@ -298,15 +284,11 @@ function lib:GetBidAnalysis(guildId)
                     result.traders[#result.traders + 1] = stats
                 end
                 stats.bids = stats.bids + 1
-                stats.totalBid = stats.totalBid + bid.amount
-                stats.maxBid = math.max(stats.maxBid, bid.amount)
                 stats.lastBidTime = math.max(stats.lastBidTime, bid.time)
                 totals.bids = totals.bids + 1
-                totals.totalBid = totals.totalBid + bid.amount
 
                 if bid.status == lib.BID_STATUS_WON then
                     stats.won = stats.won + 1
-                    stats.wonCost = stats.wonCost + bid.amount
                     stats.minWon = stats.minWon and math.min(stats.minWon, bid.amount) or bid.amount
                     stats.maxWon = stats.maxWon and math.max(stats.maxWon, bid.amount) or bid.amount
                     totals.won = totals.won + 1
@@ -329,8 +311,9 @@ function lib:GetBidAnalysis(guildId)
     table.sort(result.weeks, function(a, b) return a.startTime > b.startTime end)
     table.sort(result.traders, function(a, b)
         if a.bids ~= b.bids then return a.bids > b.bids end
-        return a.totalBid > b.totalBid
+        return a.lastBidTime > b.lastBidTime
     end)
-    result.bidRetentionWeeks = BID_RETENTION_WEEKS
+    local oldest = result.weeks[#result.weeks]
+    result.firstWeekStart = oldest and oldest.startTime or nil
     return result
 end

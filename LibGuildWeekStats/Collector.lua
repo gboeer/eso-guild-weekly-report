@@ -184,12 +184,13 @@ local function StartProcessor(guildId, category)
     if lastEventId then
         processor:SetAfterEventId(lastEventId)
     else
-        local startTime = internal.GetRetentionStart()
         if category == GUILD_HISTORY_EVENT_CATEGORY_BANKED_CURRENCY then
-            -- read further back for the bid history (bank gold only, few events)
-            startTime = math.min(startTime, internal.GetBidRetentionStart() - lib.SECONDS_PER_WEEK)
+            -- read everything LibHistoire has, so the permanent bid log gets as much history as possible
+            -- (bank gold only, few events)
+            processor:SetAfterEventTime(0)
+        else
+            processor:SetAfterEventTime(internal.GetRetentionStart() - 1)
         end
-        processor:SetAfterEventTime(startTime - 1)
     end
 
     if processor:Start() then
@@ -264,17 +265,16 @@ function lib:GetGuildCollectionStatus(guildId)
     return status
 end
 
---- Discards all collected data of a guild and reads the LibHistoire cache again.
+--- Discards the weekly statistics of a guild and reads the LibHistoire cache again.
+--- The permanent bid log, the trader of each week and the bank snapshots are kept, because
+--- LibHistoire may no longer have the older history. Bids read again are deduplicated by event id.
 function lib:ResetGuildData(guildId)
     internal.StopGuild(guildId)
-    local server = internal.GetServerData()
-    local old = server[guildId]
-    server[guildId] = nil
     local data = internal.GetGuildData(guildId, true)
-    if old then
-        data.enabled = old.enabled
-        data.bankSnapshots = old.bankSnapshots or {}
-    end
+    if not data then return end
+    data.weeks = {}
+    data.lastEventId = {}
+    data.collectStart = nil
     if lib:IsGuildEnabled(guildId) then
         internal.StartGuild(guildId)
     end

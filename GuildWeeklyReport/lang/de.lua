@@ -13,6 +13,7 @@ local strings = {
     THOUSAND_SUFFIX = "k",
     DEFAULT_THOUSANDS_SEPARATOR = ".",
     DEFAULT_DATE_FORMAT = "%d.%m.%Y",
+    DEFAULT_CSV_DELIMITER = ";",
 
     -- key bindings
     BINDING_TOGGLE = "Wochenbericht-Fenster ein/aus",
@@ -35,7 +36,6 @@ local strings = {
         "Vielen Dank an alle für eure Unterstützung!",
     }, "\n"),
     DEFAULT_CHAT_TEMPLATE = "{guild} KW {week}: Umsatz {salesShort}, Steuer {taxShort}, Spenden {donationsShort}, Bankwert {bankTotalValueShort}. Neuer Händler: {newTraderName} ({newTraderLocation}). Danke an alle!",
-    MIGRATION_BANK_LINE = "Gildenbank: Gegenstände im Wert von ca. {bankTotalValue} Gold",
 
     PLACEHOLDERS = {
         { "guild", "Gildenname" },
@@ -73,6 +73,7 @@ local strings = {
         "/gwr ort - manuellen Standort wieder entfernen",
         "/gwr bank - Gildenbank jetzt bewerten (Bank muss geöffnet sein)",
         "/gwr reset - gesammelte Daten der gewählten Gilde verwerfen und neu einlesen",
+        "/gwr export - Gebotsverlauf der gewählten Gilde als CSV zum Kopieren",
     },
     STATUS_MM_READY = "Master Merchant bereit: %s",
     STATUS_CATEGORY_TRADER = "Händler",
@@ -161,6 +162,11 @@ local strings = {
 
     BUTTON_REGENERATE = "Neu erzeugen",
     BUTTON_SELECT_ALL = "Alles markieren",
+    BUTTON_EXPORT_CSV = "CSV exportieren",
+    EXPORT_TITLE = "Gebotsverlauf als CSV - %s",
+    EXPORT_HINT = "Addons können keine Dateien schreiben: mit Strg+C den markierten Text kopieren und in eine Textdatei oder Tabelle einfügen. Beträge sind reine Zahlen, Daten im Format JJJJ-MM-TT.",
+    EXPORT_PAGE = "Seite %d / %d",
+    EXPORT_NO_BIDS = "Für diese Gilde wurden noch keine Gebote aufgezeichnet.",
     BUTTON_SET_MOTD = "Als MotD",
     BUTTON_CHAT = "Gildenchat",
     BUTTON_BIDS = "Gebote",
@@ -200,7 +206,7 @@ local strings = {
     WEEK_NO_BIDS = "keine Gebote",
     WEEK_DIRECT_HIRE = "  |  direkt gemietet: %s für %s",
     NO_BIDS_FOUND = "Noch keine Gebote gefunden. Gebote werden aus der Bank-Historie (LibHistoire) gelesen - prüfe /gwr status.",
-    BID_SUMMARY = "Letzte %d Wochen: %d Gebote in %d Wochen  |  Händler ersteigert in %d Wochen (%s)  |  "
+    BID_SUMMARY = "Seit %s: %d Gebote in %d Wochen  |  Händler ersteigert in %d Wochen (%s)  |  "
         .. "|c66dd66%d erfolgreich|r, |cff6666%d überboten|r, |c999999%d nicht ausgewertet|r  |  Händlerkosten gesamt: %s",
     BID_RULES = "Auswertung: höchstes Gebot zuerst, bei Gleichstand das früher abgegebene. Sobald ein Gebot erfolgreich ist, "
         .. "werden die übrigen nicht mehr ausgewertet (\"Nicht ausgewertet\" heißt: unbekannt, ob es gereicht hätte).",
@@ -228,6 +234,9 @@ local strings = {
     SETTINGS_SEPARATOR_CHOICES = { "Punkt (1.234.567)", "Komma (1,234,567)", "Leerzeichen (1 234 567)", "Apostroph (1'234'567)" },
     SETTINGS_DATE_FORMAT = "Datumsformat",
     SETTINGS_DATE_CHOICES = { "TT.MM.JJJJ", "TT.MM.", "JJJJ-MM-TT", "MM/TT/JJJJ", "TT/MM/JJJJ" },
+    SETTINGS_CSV_DELIMITER = "CSV-Trennzeichen",
+    SETTINGS_CSV_DELIMITER_TOOLTIP = "Trennzeichen zwischen den Spalten des Gebotsexports. Tabellenprogramme in Sprachen mit Dezimalkomma erwarten meist ein Semikolon.",
+    SETTINGS_CSV_DELIMITER_CHOICES = { "Semikolon ;", "Komma ,", "Tabulator" },
     SETTINGS_CONFIRM_MOTD = "Vor dem Setzen der MotD nachfragen",
     SETTINGS_TEMPLATES = "Vorlagen",
     SETTINGS_MOTD_TEMPLATE = "Vorlage Nachricht des Tages",

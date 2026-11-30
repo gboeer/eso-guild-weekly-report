@@ -263,55 +263,23 @@ local function CompactWeek(week)
     week.compacted = true
 end
 
---- Deletes weeks outside the retention period and compacts finished weeks.
+--- Deletes weekly statistics outside the retention period and compacts finished weeks.
+--- The bid log and the trader of each week are permanent and never pruned.
 function internal.PruneGuildData(guildData)
     local retentionStart = internal.GetRetentionStart()
     -- finished = week ended more than 2 days ago (wait for late refunds/sales)
     local compactBefore = GetTimeStamp() - 2 * SECONDS_PER_DAY
-    -- legacy data: per-item bank deposits are no longer collected
-    if GUILD_HISTORY_EVENT_CATEGORY_BANKED_ITEM then
-        guildData.lastEventId[tostring(GUILD_HISTORY_EVENT_CATEGORY_BANKED_ITEM)] = nil
-    end
     for key, week in pairs(guildData.weeks) do
         if week.start < retentionStart then
             guildData.weeks[key] = nil
-        else
-            week.bankItems = nil
-            if week.finish < compactBefore then
-                CompactWeek(week)
-            end
+        elseif week.finish < compactBefore then
+            CompactWeek(week)
         end
     end
-    -- keep the trader of each week as long as the bid history (needed for the bid analysis)
-    local kioskRetentionStart = internal.GetBidRetentionStart and internal.GetBidRetentionStart() or retentionStart
-    for key in pairs(guildData.kioskByWeek) do
-        local _, startTime = lib:GetWeekKey(internal.KeyToTimestamp(key))
-        if startTime and startTime < kioskRetentionStart then
-            guildData.kioskByWeek[key] = nil
-        end
-    end
-    if internal.PruneBidLog then internal.PruneBidLog(guildData) end
     local snapshots = guildData.bankSnapshots
     while #snapshots > 20 do
         table.remove(snapshots, 1)
     end
-end
-
--- "2026-11-24" -> timestamp at 20:00 UTC of that day (safely inside the week)
-function internal.KeyToTimestamp(key)
-    local y, m, d = key:match("^(%d+)-(%d+)-(%d+)$")
-    if not y then return nil end
-    -- days since 1970 after Howard Hinnant (inverse of civil_from_days)
-    y, m, d = tonumber(y), tonumber(m), tonumber(d)
-    if m <= 2 then y = y - 1 end
-    local era = math.floor(y / 400)
-    local yoe = y - era * 400
-    local mp = (m + 9) % 12
-    local doy = math.floor((153 * mp + 2) / 5) + d - 1
-    local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
-    local days = era * 146097 + doe - 719468
-    -- the week starts in the afternoon; +20h is safely after the flip on the same day
-    return days * SECONDS_PER_DAY + 20 * 3600
 end
 
 ---------------------------------------------------------------------------

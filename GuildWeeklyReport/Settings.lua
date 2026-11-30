@@ -146,6 +146,16 @@ function GWR.InitializeSettings()
         default = L.DEFAULT_DATE_FORMAT,
     }
     options[#options + 1] = {
+        type = "dropdown",
+        name = L.SETTINGS_CSV_DELIMITER,
+        tooltip = L.SETTINGS_CSV_DELIMITER_TOOLTIP,
+        choices = L.SETTINGS_CSV_DELIMITER_CHOICES,
+        choicesValues = { ";", ",", "	" },
+        getFunc = function() return settings.csvDelimiter end,
+        setFunc = function(value) settings.csvDelimiter = value end,
+        default = L.DEFAULT_CSV_DELIMITER,
+    }
+    options[#options + 1] = {
         type = "checkbox",
         name = L.SETTINGS_CONFIRM_MOTD,
         getFunc = function() return settings.confirmMotd end,

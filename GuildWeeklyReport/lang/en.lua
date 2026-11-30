@@ -14,6 +14,7 @@ GuildWeeklyReport.L = {
     THOUSAND_SUFFIX = "k",
     DEFAULT_THOUSANDS_SEPARATOR = ",",
     DEFAULT_DATE_FORMAT = "%m/%d/%Y",
+    DEFAULT_CSV_DELIMITER = ",",
 
     -- key bindings
     BINDING_TOGGLE = "Toggle weekly report window",
@@ -36,8 +37,6 @@ GuildWeeklyReport.L = {
         "Thank you all for your support!",
     }, "\n"),
     DEFAULT_CHAT_TEMPLATE = "{guild} week {week}: sales {salesShort}, tax {taxShort}, donations {donationsShort}, bank value {bankTotalValueShort}. New trader: {newTraderName} ({newTraderLocation}). Thanks everyone!",
-    -- replaces old per-item bank lines when migrating saved templates
-    MIGRATION_BANK_LINE = "Guild bank: items worth about {bankTotalValue} gold",
 
     -- placeholder help { names, description }
     PLACEHOLDERS = {
@@ -76,6 +75,7 @@ GuildWeeklyReport.L = {
         "/gwr location - remove the manual location again",
         "/gwr bank - value the guild bank now (the bank must be open)",
         "/gwr reset - discard the collected data of the selected guild and read it again",
+        "/gwr export - bid history of the selected guild as CSV to copy",
     },
     STATUS_MM_READY = "Master Merchant ready: %s",
     STATUS_CATEGORY_TRADER = "Trader",
@@ -164,6 +164,11 @@ GuildWeeklyReport.L = {
 
     BUTTON_REGENERATE = "Regenerate",
     BUTTON_SELECT_ALL = "Select all",
+    BUTTON_EXPORT_CSV = "Export CSV",
+    EXPORT_TITLE = "Bid history CSV - %s",
+    EXPORT_HINT = "Addons cannot write files: press Ctrl+C to copy the selected text and paste it into a text file or spreadsheet. Amounts are plain numbers, dates are YYYY-MM-DD.",
+    EXPORT_PAGE = "Page %d / %d",
+    EXPORT_NO_BIDS = "No bids recorded for this guild yet.",
     BUTTON_SET_MOTD = "Set as MotD",
     BUTTON_CHAT = "Guild chat",
     BUTTON_BIDS = "Bids",
@@ -203,7 +208,7 @@ GuildWeeklyReport.L = {
     WEEK_NO_BIDS = "no bids",
     WEEK_DIRECT_HIRE = "  |  hired directly: %s for %s",
     NO_BIDS_FOUND = "No bids found yet. Bids are read from the bank history (LibHistoire) - check /gwr status.",
-    BID_SUMMARY = "Last %d weeks: %d bids in %d weeks  |  trader won in %d weeks (%s)  |  "
+    BID_SUMMARY = "Since %s: %d bids in %d weeks  |  trader won in %d weeks (%s)  |  "
         .. "|c66dd66%d won|r, |cff6666%d outbid|r, |c999999%d not evaluated|r  |  total trader cost: %s",
     BID_RULES = "Evaluation: highest bid first, on a tie the earlier one. Once a bid succeeds, the remaining bids "
         .. "are not evaluated (\"Not evaluated\" means: unknown whether it would have been enough).",
@@ -231,6 +236,9 @@ GuildWeeklyReport.L = {
     SETTINGS_SEPARATOR_CHOICES = { "Period (1.234.567)", "Comma (1,234,567)", "Space (1 234 567)", "Apostrophe (1'234'567)" },
     SETTINGS_DATE_FORMAT = "Date format",
     SETTINGS_DATE_CHOICES = { "DD.MM.YYYY", "DD.MM.", "YYYY-MM-DD", "MM/DD/YYYY", "DD/MM/YYYY" },
+    SETTINGS_CSV_DELIMITER = "CSV delimiter",
+    SETTINGS_CSV_DELIMITER_TOOLTIP = "Separator between the columns of the bid export. Spreadsheets in languages with a decimal comma usually expect a semicolon.",
+    SETTINGS_CSV_DELIMITER_CHOICES = { "Semicolon ;", "Comma ,", "Tab" },
     SETTINGS_CONFIRM_MOTD = "Ask before setting the MotD",
     SETTINGS_TEMPLATES = "Templates",
     SETTINGS_MOTD_TEMPLATE = "Message of the day template",

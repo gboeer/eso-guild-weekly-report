@@ -19,6 +19,7 @@ local DEFAULTS = {
         excludeDonors = "",
         autoBankSnapshot = true,
         confirmMotd = true,
+        csvDelimiter = L.DEFAULT_CSV_DELIMITER,
     },
     -- [world][guildId][weekKey] = { text = "...", posted = timestamp }
     messages = {},
@@ -46,36 +47,6 @@ function GWR.Print(text)
         CHAT_ROUTER:AddSystemMessage("|c3fa9f5[" .. L.CHAT_PREFIX .. "]|r " .. text)
     else
         d("[" .. L.CHAT_PREFIX .. "] " .. text)
-    end
-end
-
----------------------------------------------------------------------------
--- Migration
----------------------------------------------------------------------------
-
--- v2: per-item/per-member bank deposits were dropped, only the total bank value is left
-local function MigrateTemplateV2(template)
-    if not template then return template end
-    local lines = {}
-    for line in (template .. "\n"):gmatch("(.-)\n") do
-        if not line:find("{topBankDepositors}", 1, true) then
-            if line:find("{bankItemsValue}", 1, true) or line:find("{bankItemsCount}", 1, true) then
-                line = L.MIGRATION_BANK_LINE
-            end
-            line = line:gsub("{bankItemsValueShort}", "{bankTotalValueShort}")
-            line = line:gsub("%+{bankTotalValueShort}", "{bankTotalValueShort}")
-            lines[#lines + 1] = line
-        end
-    end
-    return table.concat(lines, "\n")
-end
-
--- templateVersion is deliberately not part of DEFAULTS, otherwise old saved data would skip the migration
-function GWR.MigrateTemplates(settings)
-    if (settings.templateVersion or 1) < 2 then
-        settings.motdTemplate = MigrateTemplateV2(settings.motdTemplate)
-        settings.chatTemplate = MigrateTemplateV2(settings.chatTemplate)
-        settings.templateVersion = 2
     end
 end
 
@@ -230,6 +201,7 @@ local COMMAND_ALIASES = {
     status = "status",
     location = "location", ort = "location",
     bank = "bank",
+    export = "export", exportieren = "export",
     reset = "reset",
 }
 
@@ -243,6 +215,8 @@ local function HandleSlash(args)
         GWR.ToggleWindow()
     elseif command == "bids" then
         GWR.ToggleBidWindow()
+    elseif command == "export" then
+        GWR.ShowBidExport(GWR.GetSelectedGuildId())
     elseif command == "status" then
         PrintStatus()
     elseif command == "location" then
@@ -292,7 +266,6 @@ local function OnAddOnLoaded(_, addonName)
     GuildWeeklyReport_SV = GuildWeeklyReport_SV or {}
     GWR.sv = GuildWeeklyReport_SV
     ApplyDefaults(GWR.sv, DEFAULTS)
-    GWR.MigrateTemplates(GWR.sv.settings)
 
     LGWS:SetAutoBankSnapshot(GWR.sv.settings.autoBankSnapshot)
 

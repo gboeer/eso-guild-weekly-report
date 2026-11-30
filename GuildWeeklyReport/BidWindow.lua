@@ -267,7 +267,7 @@ local function UpdateSummary(analysis)
     end
     local successRate = t.weeksWithBids > 0 and (t.weeksWon / t.weeksWithBids * 100) or 0
     controls.summary:SetText(string.format(L.BID_SUMMARY,
-        analysis.bidRetentionWeeks or 52, t.bids, t.weeksWithBids, t.weeksWon, F.Percent(successRate),
+        F.Date(analysis.firstWeekStart), t.bids, t.weeksWithBids, t.weeksWon, F.Percent(successRate),
         t.won, t.lost, t.notEvaluated, Gold(t.totalCost)))
 end
 
@@ -376,6 +376,11 @@ function GWR.CreateBidWindow()
         GWR.RefreshBidWindow()
     end)
     controls.weeksButton:SetAnchor(LEFT, controls.tradersButton, RIGHT, 8, 0)
+
+    local exportButton = CreateButton("$(parent)Export", window, L.BUTTON_EXPORT_CSV, 160, function()
+        GWR.ShowBidExport(GetBidGuildId())
+    end)
+    exportButton:SetAnchor(LEFT, controls.weeksButton, RIGHT, 24, 0)
 
     local summary = CreateLabel("$(parent)Summary", window, "ZoFontGameSmall")
     summary:SetAnchor(TOPLEFT, comboControl, BOTTOMLEFT, 0, 10)

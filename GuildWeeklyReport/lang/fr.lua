@@ -13,6 +13,7 @@ local strings = {
     THOUSAND_SUFFIX = " k",
     DEFAULT_THOUSANDS_SEPARATOR = " ",
     DEFAULT_DATE_FORMAT = "%d/%m/%Y",
+    DEFAULT_CSV_DELIMITER = ";",
 
     -- key bindings
     BINDING_TOGGLE = "Afficher/masquer le rapport hebdomadaire",
@@ -35,7 +36,6 @@ local strings = {
         "Merci à tous pour votre soutien !",
     }, "\n"),
     DEFAULT_CHAT_TEMPLATE = "{guild} semaine {week} : ventes {salesShort}, taxe {taxShort}, dons {donationsShort}, valeur de la banque {bankTotalValueShort}. Nouveau marchand : {newTraderName} ({newTraderLocation}). Merci à tous !",
-    MIGRATION_BANK_LINE = "Banque de guilde : objets d'une valeur d'environ {bankTotalValue} or",
 
     PLACEHOLDERS = {
         { "guild", "Nom de la guilde" },
@@ -73,6 +73,7 @@ local strings = {
         "/gwr location - supprimer l'emplacement manuel",
         "/gwr bank - évaluer la banque de guilde maintenant (la banque doit être ouverte)",
         "/gwr reset - effacer les données collectées de la guilde sélectionnée et les relire",
+        "/gwr export - historique des enchères de la guilde sélectionnée en CSV à copier",
     },
     STATUS_MM_READY = "Master Merchant prêt : %s",
     STATUS_CATEGORY_TRADER = "Marchand",
@@ -161,6 +162,11 @@ local strings = {
 
     BUTTON_REGENERATE = "Régénérer",
     BUTTON_SELECT_ALL = "Tout sélect.",
+    BUTTON_EXPORT_CSV = "Exporter CSV",
+    EXPORT_TITLE = "Historique des enchères CSV - %s",
+    EXPORT_HINT = "Les addons ne peuvent pas écrire de fichiers : Ctrl+C copie le texte sélectionné, à coller dans un fichier texte ou un tableur. Les montants sont des nombres bruts, les dates au format AAAA-MM-JJ.",
+    EXPORT_PAGE = "Page %d / %d",
+    EXPORT_NO_BIDS = "Aucune enchère enregistrée pour cette guilde.",
     BUTTON_SET_MOTD = "Comme MdJ",
     BUTTON_CHAT = "Disc. guilde",
     BUTTON_BIDS = "Enchères",
@@ -200,7 +206,7 @@ local strings = {
     WEEK_NO_BIDS = "aucune enchère",
     WEEK_DIRECT_HIRE = "  |  loué directement : %s pour %s",
     NO_BIDS_FOUND = "Aucune enchère trouvée. Les enchères sont lues dans l'historique de la banque (LibHistoire) - vérifiez /gwr status.",
-    BID_SUMMARY = "%d dernières semaines : %d enchères sur %d semaines  |  marchand remporté %d semaines (%s)  |  "
+    BID_SUMMARY = "Depuis le %s : %d enchères sur %d semaines  |  marchand remporté %d semaines (%s)  |  "
         .. "|c66dd66%d remportées|r, |cff6666%d surenchéries|r, |c999999%d non évaluées|r  |  coût total des marchands : %s",
     BID_RULES = "Évaluation : l'enchère la plus haute d'abord, en cas d'égalité la plus ancienne. Dès qu'une enchère est remportée, "
         .. "les autres ne sont plus évaluées (« Non évaluée » signifie : on ne sait pas si elle aurait suffi).",
@@ -228,6 +234,9 @@ local strings = {
     SETTINGS_SEPARATOR_CHOICES = { "Point (1.234.567)", "Virgule (1,234,567)", "Espace (1 234 567)", "Apostrophe (1'234'567)" },
     SETTINGS_DATE_FORMAT = "Format de date",
     SETTINGS_DATE_CHOICES = { "JJ.MM.AAAA", "JJ.MM.", "AAAA-MM-JJ", "MM/JJ/AAAA", "JJ/MM/AAAA" },
+    SETTINGS_CSV_DELIMITER = "Séparateur CSV",
+    SETTINGS_CSV_DELIMITER_TOOLTIP = "Séparateur entre les colonnes de l'export des enchères. Les tableurs des langues à virgule décimale attendent généralement un point-virgule.",
+    SETTINGS_CSV_DELIMITER_CHOICES = { "Point-virgule ;", "Virgule ,", "Tabulation" },
     SETTINGS_CONFIRM_MOTD = "Demander avant de définir le MdJ",
     SETTINGS_TEMPLATES = "Modèles",
     SETTINGS_MOTD_TEMPLATE = "Modèle du message du jour",

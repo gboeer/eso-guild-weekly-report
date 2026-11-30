@@ -3,23 +3,20 @@
 local lib = LibGuildWeekStats
 local internal = lib.internal
 
-local CURRENT_DATA_VERSION = 3
+-- Raise this whenever the layout of the weekly statistics changes.
+local CURRENT_DATA_VERSION = 1
 
---- Data migration. The weekly values are only a derived cache of the LibHistoire data
---- and can be rebuilt from the LibHistoire cache at any time.
+--- Data migration. The weekly statistics are only a derived cache of the LibHistoire data, so on a
+--- version change they are simply read again from the LibHistoire cache.
+--- Permanent data is always kept: the bid log, the trader of each week, bank snapshots and settings.
 function internal.MigrateData(sv)
-    local version = sv.dataVersion or 1
-    if version < 3 then
-        -- v2: sales are collected by item category
-        -- v3: single bids with 52 weeks of history
-        -- -> read all weeks again. Kept: collection setting, trader per week, bank scans.
+    if sv.dataVersion ~= CURRENT_DATA_VERSION then
         for _, server in pairs(sv.servers or {}) do
             for _, guildData in pairs(server) do
                 if type(guildData) == "table" then
                     guildData.weeks = {}
                     guildData.lastEventId = {}
                     guildData.collectStart = nil
-                    guildData.bidLog = {}
                 end
             end
         end
