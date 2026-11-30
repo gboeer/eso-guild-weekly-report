@@ -107,7 +107,7 @@ GuildWeeklyReport.L = {
     NO_GUILD = "You are not in a guild.",
     GUILD_DISABLED = "Data collection is disabled for this guild. Enable it in the settings.",
     CALCULATING = "Calculating statistics ...",
-    LOCATION_UNKNOWN_HINT = "location unknown - use /gwr location <text> or visit the trader with AwesomeGuildStore",
+    LOCATION_UNKNOWN_HINT = "location unknown - install AwesomeGuildStore or set it with /gwr location <text>",
     BIDDING_STILL_OPEN = " (bidding still open)",
     NO_DATA = "There is no data for this week (yet).",
     NO_DATA_HINT = "LibHistoire has to download the guild history. Check the status with /gwr status.",
@@ -225,7 +225,7 @@ GuildWeeklyReport.L = {
     SETTINGS_AUTO_BANK = "Value guild bank when opened",
     SETTINGS_AUTO_BANK_TOOLTIP = "Calculates the total value of all items when the guild bank is opened (Master Merchant prices).",
     SETTINGS_PRICE_DESCRIPTION = "Prices: Master Merchant (average, otherwise Bonanza) -> Tamriel Trade Centre -> vendor value. "
-        .. "Trader locations come from AwesomeGuildStore (visit the trader once) or are set with /gwr location <text>.",
+        .. "Trader locations come from AwesomeGuildStore (it scans all maps after each game patch) and are remembered, or you set them with /gwr location <text>.",
     SETTINGS_FORMATTING = "Formatting",
     SETTINGS_SEPARATOR = "Thousands separator",
     SETTINGS_SEPARATOR_CHOICES = { "Period (1.234.567)", "Comma (1,234,567)", "Space (1 234 567)", "Apostrophe (1'234'567)" },

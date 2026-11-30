@@ -104,7 +104,7 @@ local strings = {
     NO_GUILD = "Vous n'êtes membre d'aucune guilde.",
     GUILD_DISABLED = "La collecte des données est désactivée pour cette guilde. Activez-la dans les paramètres.",
     CALCULATING = "Calcul des statistiques ...",
-    LOCATION_UNKNOWN_HINT = "emplacement inconnu - utilisez /gwr location <texte> ou visitez le marchand avec AwesomeGuildStore",
+    LOCATION_UNKNOWN_HINT = "emplacement inconnu - installez AwesomeGuildStore ou définissez-le avec /gwr location <texte>",
     BIDDING_STILL_OPEN = " (enchères encore ouvertes)",
     NO_DATA = "Aucune donnée pour cette semaine (pour l'instant).",
     NO_DATA_HINT = "LibHistoire doit télécharger l'historique de la guilde. Vérifiez l'état avec /gwr status.",
@@ -222,7 +222,7 @@ local strings = {
     SETTINGS_AUTO_BANK = "Évaluer la banque de guilde à l'ouverture",
     SETTINGS_AUTO_BANK_TOOLTIP = "Calcule la valeur totale de tous les objets à l'ouverture de la banque de guilde (prix Master Merchant).",
     SETTINGS_PRICE_DESCRIPTION = "Prix : Master Merchant (moyenne, sinon Bonanza) -> Tamriel Trade Centre -> valeur marchande. "
-        .. "Les emplacements des marchands proviennent d'AwesomeGuildStore (visitez le marchand une fois) ou sont définis avec /gwr location <texte>.",
+        .. "Les emplacements des marchands proviennent d'AwesomeGuildStore (qui parcourt toutes les cartes après chaque mise à jour du jeu) et sont mémorisés, ou vous les définissez avec /gwr location <texte>.",
     SETTINGS_FORMATTING = "Mise en forme",
     SETTINGS_SEPARATOR = "Séparateur de milliers",
     SETTINGS_SEPARATOR_CHOICES = { "Point (1.234.567)", "Virgule (1,234,567)", "Espace (1 234 567)", "Apostrophe (1'234'567)" },

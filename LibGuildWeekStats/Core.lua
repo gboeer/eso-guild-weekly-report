@@ -142,6 +142,8 @@ internal.DEFAULTS = {
     servers = {},
     -- manually maintained trader locations: [normalized name] = "location"
     kioskLocations = {},
+    -- locations found via AwesomeGuildStore: [language][normalized NPC name] = "location"
+    kioskLocationCache = {},
 }
 
 local function ApplyDefaults(target, defaults)

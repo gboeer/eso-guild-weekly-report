@@ -104,7 +104,7 @@ local strings = {
     NO_GUILD = "Du bist in keiner Gilde.",
     GUILD_DISABLED = "Für diese Gilde ist die Erfassung deaktiviert. Aktiviere sie in den Einstellungen.",
     CALCULATING = "Berechne Statistik ...",
-    LOCATION_UNKNOWN_HINT = "Standort unbekannt - /gwr ort <Text> oder Händler mit AwesomeGuildStore besuchen",
+    LOCATION_UNKNOWN_HINT = "Standort unbekannt - AwesomeGuildStore installieren oder mit /gwr ort <Text> setzen",
     BIDDING_STILL_OPEN = " (Gebot läuft noch)",
     NO_DATA = "Für diese Woche liegen (noch) keine Daten vor.",
     NO_DATA_HINT = "LibHistoire muss die Gildenhistorie herunterladen. Prüfe den Status mit /gwr status.",
@@ -222,7 +222,7 @@ local strings = {
     SETTINGS_AUTO_BANK = "Gildenbank beim Öffnen bewerten",
     SETTINGS_AUTO_BANK_TOOLTIP = "Ermittelt beim Öffnen der Gildenbank den Gesamtwert aller Gegenstände (Master Merchant Preise).",
     SETTINGS_PRICE_DESCRIPTION = "Preise: Master Merchant (Durchschnitt, sonst Bonanza) -> Tamriel Trade Centre -> Händlerwert. "
-        .. "Händlerstandorte stammen aus AwesomeGuildStore (Händler einmal besuchen) oder werden mit /gwr ort <Text> gesetzt.",
+        .. "Händlerstandorte stammen aus AwesomeGuildStore (durchsucht nach jedem Spielpatch alle Karten) und werden gespeichert, oder du setzt sie mit /gwr ort <Text>.",
     SETTINGS_FORMATTING = "Formatierung",
     SETTINGS_SEPARATOR = "Tausendertrennzeichen",
     SETTINGS_SEPARATOR_CHOICES = { "Punkt (1.234.567)", "Komma (1,234,567)", "Leerzeichen (1 234 567)", "Apostroph (1'234'567)" },
