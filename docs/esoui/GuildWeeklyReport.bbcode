@@ -1,0 +1,53 @@
+[COLOR="Orange"][B]AI disclosure:[/B] Large parts of this addon's code were written with the help of an AI coding assistant (Claude by Anthropic). I review and test the code and maintain the addon myself, but please keep this in mind and report any problems you find.[/COLOR]
+
+[B][SIZE="3"]Required libraries[/SIZE][/B]
+[LIST]
+[*][URL="https://www.esoui.com/downloads/search.php?search=LibGuildWeekStats"]LibGuildWeekStats[/URL] (from the same author, does the data collection)
+[*]LibAddonMenu-2.0
+[*]LibHistoire (required by LibGuildWeekStats)
+[*]LibAsync (required by LibGuildWeekStats)
+[/LIST]
+Recommended: Master Merchant (item prices), AwesomeGuildStore (trader locations).
+
+[B][SIZE="3"]What it does[/SIZE][/B]
+Guild Weekly Report is made for guild masters and officers of trading guilds. It shows the statistics of each trader week and writes the weekly guild message for you.
+
+[LIST]
+[*][B]Sales:[/B] volume, number of sales, sellers and buyers, top sellers and top items, change vs. last week.
+[*][B]Sales by item type:[/B] weapons, armor, jewelry, consumables, materials, ... with sub categories, like the inventory filters.
+[*][B]Guild tax[/B] and [B]gold donations[/B] (you can exclude names, e.g. your own transfers).
+[*][B]Guild trader:[/B] trader of the week, its cost and location, and the newly won trader.
+[*][B]Trader bids:[/B] every bid by trader and by week, and which bids won, were outbid or were not evaluated.
+[*][B]Guild bank value:[/B] total value of all items, calculated when you open the guild bank.
+[*][B]Message generator:[/B] templates with placeholders for the message of the day and a short guild chat line. The addon never sends anything on its own: you set the MotD with a button click, and the chat text is only put into the chat box for you to send.
+[*]Languages: English, German, French.
+[/LIST]
+
+[B][SIZE="3"]Commands[/SIZE][/B]
+[LIST]
+[*][B]/gwr[/B] - open/close the report window
+[*][B]/gwr bids[/B] - trader bid overview
+[*][B]/gwr status[/B] - data collection status per guild
+[*][B]/gwr location <text>[/B] - set the current trader's location manually
+[*][B]/gwr bank[/B] - value the open guild bank now
+[*][B]/gwr reset[/B] - discard and re-read the data of the selected guild
+[*][B]/gwrsettings[/B] - settings
+[/LIST]
+Both windows can also be bound to keys (Controls > Guild Weekly Report).
+
+[B][SIZE="3"]Notes[/SIZE][/B]
+[LIST]
+[*]Guilds are collected automatically if you may change their message of the day and the guild has a trader. You can change this per guild in the settings.
+[*]The data comes from the guild history. LibHistoire has to download it first; check [B]/gwr status[/B] if numbers are missing.
+[*]How bids are evaluated: the highest bid first, on a tie the earlier one. As soon as one bid wins, the remaining bids are not evaluated, so "not evaluated" means it is unknown whether that bid would have been enough.
+[/LIST]
+
+[B][SIZE="3"]Credits[/SIZE][/B]
+[LIST]
+[*]sirinsidiator for LibHistoire, LibAddonMenu-2.0, LibDebugLogger and AwesomeGuildStore (trader locations are read from its trader list).
+[*]votan for LibAsync.
+[*]The Master Merchant authors and maintainers for the price data.
+[*]The Tamriel Trade Centre team for the fallback price data.
+[/LIST]
+
+Source code: [URL="https://github.com/gboeer/eso-guild-weekly-report"]github.com/gboeer/eso-guild-weekly-report[/URL] (MIT license)

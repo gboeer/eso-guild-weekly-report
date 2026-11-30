@@ -330,6 +330,13 @@ function lib:IsGuildEnabled(guildId)
     return self:IsGuildAutoEnabled(guildId)
 end
 
+--- The stored collection setting of a guild: true/false, or nil for automatic
+function lib:GetGuildEnabledSetting(guildId)
+    local data = internal.GetGuildData(guildId, false)
+    if data then return data.enabled end
+    return nil
+end
+
 --- enabled: true/false, or nil for automatic
 function lib:SetGuildEnabled(guildId, enabled)
     local data = internal.GetGuildData(guildId, true)

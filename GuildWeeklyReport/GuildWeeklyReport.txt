@@ -5,8 +5,7 @@
 ## APIVersion: 101051 101052
 ## Description: Weekly statistics for trading guilds (sales, tax, donations, trader cost and bids, guild bank value) and a generator for the weekly guild message.
 ## SavedVariables: GuildWeeklyReport_SV
-## DependsOn: LibGuildWeekStats>=100 LibAddonMenu-2.0>=32
-## OptionalDependsOn: MasterMerchant AwesomeGuildStore
+## DependsOn: LibGuildWeekStats>=100 LibAddonMenu-2.0>=43
 
 lang/en.lua
 lang/$(language).lua

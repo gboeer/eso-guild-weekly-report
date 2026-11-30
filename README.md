@@ -2,6 +2,8 @@
 
 Elder Scrolls Online add-ons for trading guild leaders. They collect weekly statistics for your guild and turn them into a ready-to-post guild message.
 
+> **AI disclosure:** Large parts of the code were written with the help of an AI coding assistant (Claude by Anthropic).
+
 This repository contains two add-ons, which are published separately on ESOUI:
 
 | Folder | Type | Purpose |
@@ -79,8 +81,11 @@ All texts are in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` is
 This creates one zip per add-on in `dist/` (for example `GuildWeeklyReport-1.0.0.zip`). Each zip contains just the add-on folder, which is what ESOUI expects. The version is read from the `## Version:` line of each manifest. Before a release:
 
 1. Bump `## Version:` and `## AddOnVersion:` in the manifest. Also bump `GWR.version` in `Main.lua` or `lib.version` in `Core.lua`.
-2. Update `## APIVersion:` to the current game API version (`/script d(GetAPIVersion())`).
-3. Add an entry to [CHANGELOG.md](CHANGELOG.md).
+2. Update `## APIVersion:` to the current game API version (`/script d(GetAPIVersion())`). Only the first two numbers are read.
+3. Check the `## AddOnVersion:` of every required library in its manifest and raise the `>=` numbers in `## DependsOn:` if needed.
+4. Add an entry to [CHANGELOG.md](CHANGELOG.md). On ESOUI, changes go into the *Changelog* tab, not the description.
+
+The ESOUI description texts (BBCode, with the AI disclosure, dependencies and credits at the top) are in [`docs/esoui`](docs/esoui). They follow the [ESOUI addon guidelines](https://www.esoui.com/forums/showthread.php?t=9865).
 
 ## License
 

@@ -27,9 +27,19 @@ foreach ($addOn in $AddOns) {
 
     $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
     try {
-        Get-ChildItem -Path $folder -Recurse -File | Where-Object { $_.Name -notlike ".*" } | ForEach-Object {
+        # -Force also lists hidden/system files so they can be filtered out explicitly
+        Get-ChildItem -Path $folder -Recurse -File -Force | ForEach-Object {
             # ESOUI expects forward slashes and the add-on folder as the top level entry
             $relative = $_.FullName.Substring($folder.Length + 1).Replace("\", "/")
+            $segments = $relative.Split("/")
+            # ESOUI upload rules: no hidden files/folders (.git, .vs, .idea, ...) and no OS junk
+            $isHidden = ($segments | Where-Object { $_ -like ".*" -or $_ -eq "__MACOSX" }).Count -gt 0
+            $isJunk = $_.Name -in @("desktop.ini", "Thumbs.db") -or $_.Extension -in @(".zip", ".rar", ".7z")
+            $isHiddenAttribute = ($_.Attributes -band [System.IO.FileAttributes]::Hidden) -ne 0
+            if ($isHidden -or $isJunk -or $isHiddenAttribute) {
+                Write-Host "  skipped $relative"
+                return
+            }
             $entryName = "$addOn/$relative"
             [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entryName) | Out-Null
         }

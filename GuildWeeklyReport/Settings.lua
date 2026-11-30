@@ -13,9 +13,9 @@ local GUILD_MODE_ON = "on"
 local GUILD_MODE_OFF = "off"
 
 local function GetGuildMode(guildId)
-    local data = LGWS.internal.GetGuildData(guildId, false)
-    if not data or data.enabled == nil then return GUILD_MODE_AUTO end
-    return data.enabled and GUILD_MODE_ON or GUILD_MODE_OFF
+    local enabled = LGWS:GetGuildEnabledSetting(guildId)
+    if enabled == nil then return GUILD_MODE_AUTO end
+    return enabled and GUILD_MODE_ON or GUILD_MODE_OFF
 end
 
 local function SetGuildMode(guildId, mode)

@@ -1,0 +1,43 @@
+[COLOR="Orange"][B]AI disclosure:[/B] Large parts of this library's code were written with the help of an AI coding assistant (Claude by Anthropic). I review and test the code and maintain the library myself, but please keep this in mind and report any problems you find.[/COLOR]
+
+[B][SIZE="3"]Required libraries[/SIZE][/B]
+[LIST]
+[*]LibHistoire
+[*]LibAsync
+[/LIST]
+Optional: Master Merchant (item prices), Tamriel Trade Centre (fallback prices), AwesomeGuildStore (trader locations), LibDebugLogger (debug log).
+
+[B][SIZE="3"]What it does[/SIZE][/B]
+LibGuildWeekStats collects weekly statistics for trading guilds from the guild history (via LibHistoire) and makes them available to other addons. It has no user interface of its own; [URL="https://www.esoui.com/downloads/search.php?search=Guild+Weekly+Report"]Guild Weekly Report[/URL] is the addon that displays them.
+
+Collected per guild and trader week:
+[LIST]
+[*]Sales, guild tax, sellers, buyers and top items, also grouped by item type.
+[*]Gold donations and withdrawals.
+[*]Every trader bid, refund and direct hire, and an analysis of which bids won.
+[*]The trader of each week and its location.
+[*]Snapshots of the guild bank value (when the guild bank is opened).
+[/LIST]
+
+[B][SIZE="3"]API overview[/SIZE][/B]
+[CODE]
+local lib = LibGuildWeekStats
+lib:BuildWeekReport(guildId, timestampInWeek, options, callback) -- full report of a trader week
+lib:GetBidAnalysis(guildId)                                       -- bids by week and by trader
+lib:GetItemPrice(itemLink)                                        -- price, source ("MM", "TTC", "NPC", ...)
+lib:GetWeekRange(timestamp) / lib:GetWeekKey(timestamp)           -- trader week helpers
+lib:IsGuildEnabled(guildId) / lib:SetGuildEnabled(guildId, true|false|nil)
+lib:RegisterCallback(lib.callback.DATA_UPDATED, function(guildId) ... end)
+[/CODE]
+See the source code for all functions and callbacks.
+
+[B][SIZE="3"]Credits[/SIZE][/B]
+[LIST]
+[*]sirinsidiator for LibHistoire, LibDebugLogger and AwesomeGuildStore (trader locations are read from its trader list).
+[*]votan for LibAsync.
+[*]The Master Merchant authors and maintainers for the price data.
+[*]The Tamriel Trade Centre team for the fallback price data.
+[*]Howard Hinnant for the date algorithm used to convert week keys to timestamps.
+[/LIST]
+
+Source code: [URL="https://github.com/gboeer/eso-guild-weekly-report"]github.com/gboeer/eso-guild-weekly-report[/URL] (MIT license)

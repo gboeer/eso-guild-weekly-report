@@ -6,7 +6,7 @@
 ## IsLibrary: true
 ## Description: Collects weekly trading guild statistics (sales, tax, donations, trader bids, guild bank value) via LibHistoire and prices items with Master Merchant.
 ## SavedVariables: LibGuildWeekStats_Data
-## DependsOn: LibHistoire>=1103 LibAsync
+## DependsOn: LibHistoire>=1112 LibAsync>=30106
 ## OptionalDependsOn: LibDebugLogger MasterMerchant TamrielTradeCentre AwesomeGuildStore
 
 Core.lua
