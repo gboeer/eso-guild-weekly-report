@@ -6,7 +6,7 @@ local L = GWR.L
 local LGWS = LibGuildWeekStats
 local WM = WINDOW_MANAGER
 
-local WINDOW_WIDTH = 1060
+local WINDOW_WIDTH = 1120
 local WINDOW_HEIGHT = 720
 local PADDING = 16
 local ROW_HEIGHT = 24
@@ -31,15 +31,16 @@ end
 
 local COLUMNS = {
     [VIEW_TRADERS] = {
-        { title = L.COLUMN_TRADER, width = 150 },
-        { title = L.COLUMN_LOCATION, width = 200 },
-        { title = L.COLUMN_BIDS, width = 60, align = TEXT_ALIGN_RIGHT },
+        { title = L.COLUMN_TRADER, width = 145 },
+        { title = L.COLUMN_LOCATION, width = 180 },
+        { title = L.COLUMN_BIDS, width = 55, align = TEXT_ALIGN_RIGHT },
         { title = L.COLUMN_WON, width = 80, align = TEXT_ALIGN_RIGHT },
         { title = L.COLUMN_LOST, width = 80, align = TEXT_ALIGN_RIGHT },
         { title = L.COLUMN_SKIPPED, width = 95, align = TEXT_ALIGN_RIGHT },
-        { title = L.COLUMN_MAX_BID, width = 115, align = TEXT_ALIGN_RIGHT },
+        { title = L.COLUMN_MAX_BID, width = 110, align = TEXT_ALIGN_RIGHT },
+        { title = L.COLUMN_MAX_LOST, width = 110, align = TEXT_ALIGN_RIGHT },
         { title = L.COLUMN_WON_FOR, width = 115, align = TEXT_ALIGN_RIGHT },
-        { title = L.COLUMN_LAST_BID, width = 100, align = TEXT_ALIGN_RIGHT },
+        { title = L.COLUMN_LAST_BID, width = 90, align = TEXT_ALIGN_RIGHT },
     },
     [VIEW_WEEKS] = {
         { title = L.COLUMN_RANK, width = 45, align = TEXT_ALIGN_RIGHT },
@@ -120,7 +121,7 @@ local function GetRow(index)
     bg:SetCenterColor(1, 1, 1, 0.04)
 
     row = { control = control, bg = bg, cols = {} }
-    for c = 1, 9 do
+    for c = 1, 10 do
         row.cols[c] = CreateLabel("$(parent)Col" .. c, control, "ZoFontGame")
     end
     -- full width line (week header)
@@ -200,6 +201,7 @@ local function FillTraderView(analysis)
             tostring(trader.lost),
             tostring(trader.notEvaluated) .. (trader.open > 0 and (COLOR_MUTED .. string.format(L.OPEN_BIDS_SUFFIX, trader.open) .. "|r") or ""),
             Gold(trader.maxBid),
+            Gold(trader.maxLost),
             wonText,
             GWR.Format.Date(trader.lastBidTime),
         }, i % 2 == 0)
@@ -387,7 +389,7 @@ function GWR.CreateBidWindow()
     local headerRow = WM:CreateControl("$(parent)Header", window, CT_CONTROL)
     headerRow:SetAnchor(TOPLEFT, summary, BOTTOMLEFT, 0, 6)
     headerRow:SetDimensions(WINDOW_WIDTH - 2 * PADDING, ROW_HEIGHT)
-    for c = 1, 9 do
+    for c = 1, 10 do
         controls.headers[c] = CreateLabel("$(parent)Col" .. c, headerRow, "ZoFontGameBold")
     end
 

@@ -183,6 +183,7 @@ local strings = {
     COLUMN_LOST = "Überboten",
     COLUMN_SKIPPED = "Nicht ausgew.",
     COLUMN_MAX_BID = "Höchstes Gebot",
+    COLUMN_MAX_LOST = "Max. überboten",
     COLUMN_WON_FOR = "Gewonnen für",
     COLUMN_LAST_BID = "Letztes Gebot",
     COLUMN_RANK = "Rang",

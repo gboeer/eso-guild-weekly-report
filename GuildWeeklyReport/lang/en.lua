@@ -186,6 +186,7 @@ GuildWeeklyReport.L = {
     COLUMN_LOST = "Outbid",
     COLUMN_SKIPPED = "Not eval.",
     COLUMN_MAX_BID = "Highest bid",
+    COLUMN_MAX_LOST = "Highest outbid",
     COLUMN_WON_FOR = "Won for",
     COLUMN_LAST_BID = "Last bid",
     COLUMN_RANK = "Rank",
