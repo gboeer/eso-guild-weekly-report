@@ -1,5 +1,7 @@
 # Guild Weekly Report
 
+**English** | [Deutsch](README.de.md) | [Français](README.fr.md)
+
 Elder Scrolls Online add-ons for trading guild leaders. They collect weekly statistics for your guild and turn them into a ready-to-post guild message.
 
 > **AI disclosure:** Large parts of the code were written with the help of an AI coding assistant (Claude by Anthropic).
@@ -43,7 +45,7 @@ All of them are available on [ESOUI](https://www.esoui.com/) and through Minion.
 | `/gwr reset` | Discard and re-read the data of the selected guild |
 | `/gwrsettings` | Open the settings |
 
-The German aliases `/wochenbericht`, `/gwr gebote` and `/gwr ort` also work. Both windows can be bound to keys under *Controls → Guild Weekly Report*.
+The German aliases `/wochenbericht`, `/gwr gebote`, `/gwr exportieren` and `/gwr ort` also work. Both windows can be bound to keys under *Controls → Guild Weekly Report*.
 
 ### How bids are evaluated
 
@@ -68,7 +70,7 @@ After a change, run `/reloadui` in the game.
 
 ### Translations
 
-All texts are in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` is always loaded and defines every key. Other languages (`de.lua`, ...) only override the keys they translate. To add a language, copy `de.lua` to `<code>.lua` (for example `fr.lua`) and translate the values.
+All texts are in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` is always loaded and defines every key. Other languages (`de.lua`, `fr.lua`) only override the keys they translate. To add a language, copy `de.lua` to `<code>.lua` (for example `es.lua`) and translate the values.
 
 ### Releases
 
