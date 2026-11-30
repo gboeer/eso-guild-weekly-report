@@ -25,10 +25,11 @@ function Format.Number(value)
     return (negative and "-" or "") .. result
 end
 
--- decimal comma if the thousands separator is a period
+-- decimal comma if the thousands separator is a period or a space
 local function Decimal(value, decimals)
     local text = string.format("%." .. decimals .. "f", value)
-    if GetSeparator() == "." then
+    local sep = GetSeparator()
+    if sep == "." or sep == " " then
         text = text:gsub("%.", ",")
     end
     return text

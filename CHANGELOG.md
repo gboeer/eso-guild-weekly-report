@@ -10,4 +10,4 @@ First release of LibGuildWeekStats and Guild Weekly Report.
 - Trader bid overview by trader and by week, with won, outbid and not evaluated bids.
 - Guild bank value, calculated when the bank is opened (Master Merchant prices).
 - Message of the day and guild chat generator based on templates.
-- English and German localization.
+- English, German and French localization.

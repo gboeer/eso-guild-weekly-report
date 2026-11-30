@@ -140,7 +140,7 @@ function GWR.InitializeSettings()
         type = "dropdown",
         name = L.SETTINGS_DATE_FORMAT,
         choices = L.SETTINGS_DATE_CHOICES,
-        choicesValues = { "%d.%m.%Y", "%d.%m.", "%Y-%m-%d", "%m/%d/%Y" },
+        choicesValues = { "%d.%m.%Y", "%d.%m.", "%Y-%m-%d", "%m/%d/%Y", "%d/%m/%Y" },
         getFunc = function() return settings.dateFormat end,
         setFunc = function(value) settings.dateFormat = value end,
         default = L.DEFAULT_DATE_FORMAT,

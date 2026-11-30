@@ -18,7 +18,7 @@ This repository contains two add-ons, which are published separately on ESOUI:
 - **Trader bids:** every bid per trader and per week, and which bids won, were outbid or were not evaluated.
 - **Guild bank value:** the total value of all items in the guild bank. It is calculated automatically when you open the bank.
 - **Message generator:** templates with placeholders for the message of the day and a short guild chat version. Drafts are kept per week.
-- Available in **English** and **German**.
+- Available in **English**, **German** and **French**.
 
 ## Requirements
 
