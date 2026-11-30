@@ -11,16 +11,13 @@ This repository contains two add-ons, which are published separately on ESOUI:
 | [`LibGuildWeekStats`](LibGuildWeekStats) | Library | Collects and analyzes the data (no UI). Other add-ons can use it. |
 | [`GuildWeeklyReport`](GuildWeeklyReport) | Add-on | Report window, message generator, trader bid overview and settings. |
 
-## Features
+## What it is for
 
-- **Sales:** volume, number of sales, sellers and buyers, top sellers and top items, and a comparison with last week.
-- **Sales by item type:** weapons, armor, jewelry, consumables, materials and so on, with sub categories. The categories follow the game's inventory filters.
-- **Guild tax** and **gold donations**. You can exclude names, for example your own transfers.
-- **Guild trader:** the trader of the week, what it cost and where it stands, plus the new trader for next week.
-- **Trader bids:** every bid per trader and per week, and which bids won, were outbid or were not evaluated.
-- **Guild bank value:** the total value of all items in the guild bank. It is calculated automatically when you open the bank.
-- **Message generator:** templates with placeholders for the message of the day and a short guild chat version. Drafts are kept per week.
-- Available in **English**, **German** and **French**.
+1. **Write the weekly guild message in seconds.** Right after the trader flip, the message for last week is already drafted: where the new trader stands, what it cost, how much the guild made last week and how much gold was donated to the guild bank. The text comes from a template you can edit, and you post it as the message of the day or in guild chat.
+2. **Keep track of trader bids.** Bids in ESO are hidden and prices differ hugely between traders and locations. The only way to estimate what a trader costs is to remember your own winning and losing bids. The add-on records every bid per trader and per week, and shows which bids won, were outbid or were not evaluated.
+3. **Statistics for the guild master.** Top sellers and top items, sales by item type (weapons, armor, jewelry, consumables, materials, ... with sub categories), the total value of the guild bank, guild tax, donations and withdrawals.
+
+Available in **English**, **German** and **French**.
 
 ## Requirements
 
