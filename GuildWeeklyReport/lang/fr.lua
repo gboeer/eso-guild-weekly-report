@@ -182,7 +182,6 @@ local strings = {
     COLUMN_WON = "Remportées",
     COLUMN_LOST = "Surenchéries",
     COLUMN_SKIPPED = "Non éval.",
-    COLUMN_MAX_BID = "Enchère max.",
     COLUMN_MAX_LOST = "Max. surenchérie",
     COLUMN_WON_FOR = "Remporté pour",
     COLUMN_LAST_BID = "Dernière",
