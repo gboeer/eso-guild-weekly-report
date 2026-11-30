@@ -1,5 +1,5 @@
 ## Title: LibGuildWeekStats
-## Author: Legor
+## Author: gboeer
 ## Version: 1.0.0
 ## AddOnVersion: 100
 ## APIVersion: 101051 101052
