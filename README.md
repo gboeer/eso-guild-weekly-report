@@ -6,6 +6,8 @@ Elder Scrolls Online add-ons for trading guild leaders. They collect weekly stat
 
 > **AI disclosure:** Large parts of the code were written with the help of an AI coding assistant (Claude by Anthropic).
 
+![The weekly report window with sales, top sellers, top items and the generated guild message](docs/images/weekly_report.png)
+
 This repository contains two add-ons, which are published separately on ESOUI:
 
 | Folder | Type | Purpose |

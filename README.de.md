@@ -6,6 +6,8 @@ Add-ons für Elder Scrolls Online für Leiter von Handelsgilden. Sie sammeln wö
 
 > **KI-Hinweis:** Große Teile des Codes wurden mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) geschrieben.
 
+![Das Fenster mit dem Wochenbericht: Umsatz, Top-Verkäufer, Top-Artikel und die erzeugte Gildennachricht](docs/images/weekly_report.png)
+
 Dieses Repository enthält zwei Add-ons, die auf ESOUI getrennt veröffentlicht werden:
 
 | Ordner | Typ | Zweck |

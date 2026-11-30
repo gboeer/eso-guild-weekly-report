@@ -6,6 +6,8 @@ Add-ons pour Elder Scrolls Online destinés aux responsables de guildes marchand
 
 > **Mention IA :** une grande partie du code a été écrite avec l'aide d'un assistant de programmation IA (Claude, d'Anthropic).
 
+![La fenêtre du rapport hebdomadaire : ventes, meilleurs vendeurs, meilleurs objets et le message de guilde généré](docs/images/weekly_report.png)
+
 Ce dépôt contient deux add-ons, publiés séparément sur ESOUI :
 
 | Dossier | Type | Rôle |
