@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 - unreleased
+## 1.1.0 - 2026-12-01
 
-First release of LibGuildWeekStats and Guild Weekly Report.
+First public release of LibGuildWeekStats and Guild Weekly Report.
 
 - Weekly sales, guild tax, donations and withdrawals from the guild history (LibHistoire).
 - Sales by item type, with sub categories.

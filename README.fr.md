@@ -109,7 +109,7 @@ Tous les textes se trouvent dans [`GuildWeeklyReport/lang`](GuildWeeklyReport/la
 .\tools\build-release.ps1
 ```
 
-Cela crée un zip par add-on dans `dist/` (par exemple `GuildWeeklyReport-1.0.0.zip`). Chaque zip ne contient que le dossier de l'add-on, comme ESOUI l'attend. La version est lue dans la ligne `## Version:` de chaque manifeste. Avant une publication :
+Cela crée un zip par add-on dans `dist/` (par exemple `GuildWeeklyReport-1.1.0.zip`). Chaque zip ne contient que le dossier de l'add-on, comme ESOUI l'attend. La version est lue dans la ligne `## Version:` de chaque manifeste. Avant une publication :
 
 1. Augmentez `## Version:` et `## AddOnVersion:` dans le manifeste, ainsi que `GWR.version` dans `Main.lua` ou `lib.version` dans `Core.lua`.
 2. Mettez `## APIVersion:` à jour avec la version d'API actuelle du jeu (`/script d(GetAPIVersion())`). Seuls les deux premiers nombres sont lus.

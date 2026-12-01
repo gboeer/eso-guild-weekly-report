@@ -109,7 +109,7 @@ Todos los textos están en [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `
 .\tools\build-release.ps1
 ```
 
-Esto crea un zip por add-on en `dist/` (por ejemplo `GuildWeeklyReport-1.0.0.zip`). Cada zip contiene solo la carpeta del add-on, como espera ESOUI. La versión se lee de la línea `## Version:` de cada manifiesto. Antes de publicar una versión:
+Esto crea un zip por add-on en `dist/` (por ejemplo `GuildWeeklyReport-1.1.0.zip`). Cada zip contiene solo la carpeta del add-on, como espera ESOUI. La versión se lee de la línea `## Version:` de cada manifiesto. Antes de publicar una versión:
 
 1. Sube `## Version:` y `## AddOnVersion:` en el manifiesto, y también `GWR.version` en `Main.lua` o `lib.version` en `Core.lua`.
 2. Actualiza `## APIVersion:` a la versión actual de la API del juego (`/script d(GetAPIVersion())`). Solo se leen los dos primeros números.

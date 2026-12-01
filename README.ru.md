@@ -109,7 +109,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\Documents\Elder Scrolls Onli
 .\tools\build-release.ps1
 ```
 
-Скрипт создаёт по одному zip-архиву на аддон в `dist/` (например, `GuildWeeklyReport-1.0.0.zip`). Каждый архив содержит только папку аддона, как ожидает ESOUI. Версия берётся из строки `## Version:` манифеста. Перед выпуском:
+Скрипт создаёт по одному zip-архиву на аддон в `dist/` (например, `GuildWeeklyReport-1.1.0.zip`). Каждый архив содержит только папку аддона, как ожидает ESOUI. Версия берётся из строки `## Version:` манифеста. Перед выпуском:
 
 1. Увеличьте `## Version:` и `## AddOnVersion:` в манифесте, а также `GWR.version` в `Main.lua` или `lib.version` в `Core.lua`.
 2. Обновите `## APIVersion:` до текущей версии API игры (`/script d(GetAPIVersion())`). Читаются только первые два числа.
