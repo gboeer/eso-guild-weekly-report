@@ -34,6 +34,35 @@
 
 Все они есть на [ESOUI](https://www.esoui.com/) и в Minion.
 
+## Установка
+
+**Через Minion (рекомендуется):** найдите *Guild Weekly Report* и установите его. Minion сам установит и нужные библиотеки.
+
+**Вручную:** скопируйте папки аддона в папку `AddOns` игры.
+
+1. Скачайте аддон: либо zip-архивы с ESOUI, либо этот репозиторий через *Code → Download ZIP* на GitHub. Распакуйте его.
+2. Скопируйте папки `GuildWeeklyReport` и `LibGuildWeekStats` в папку `AddOns`:
+   - Windows: `Документы\Elder Scrolls Online\live\AddOns` (с OneDrive часто `OneDrive\Документы\Elder Scrolls Online\live\AddOns`)
+   - macOS: `~/Documents/Elder Scrolls Online/live/AddOns`
+   - Для тестового сервера (PTS) используйте `pts` вместо `live`.
+3. Так же установите нужные библиотеки: LibHistoire, LibAsync и LibAddonMenu-2.0 (все есть на ESOUI).
+4. Запустите игру (или выполните `/reloadui`) и на экране выбора персонажа в разделе *Модификации* проверьте, что всё включено.
+
+Папки должны лежать прямо в `AddOns`, без лишнего уровня вложенности:
+
+```
+AddOns/
+├── GuildWeeklyReport/
+│   └── GuildWeeklyReport.txt
+├── LibGuildWeekStats/
+│   └── LibGuildWeekStats.txt
+├── LibHistoire/
+├── LibAsync/
+└── LibAddonMenu-2.0/
+```
+
+Архив с GitHub распаковывается в папку `eso-guild-weekly-report-main/`. Копируйте из неё только две папки аддона, а не всю папку.
+
 ## Использование
 
 | Команда | Действие |
