@@ -36,17 +36,15 @@ local function RegisterGuildEvents()
     EVENT_MANAGER:RegisterForEvent(name, EVENT_GUILD_SELF_LEFT_GUILD, function(_, guildId)
         internal.StopGuild(guildId)
     end)
-    if EVENT_GUILD_TRADER_HIRED_UPDATED then
-        EVENT_MANAGER:RegisterForEvent(name, EVENT_GUILD_TRADER_HIRED_UPDATED, function()
-            for i = 1, GetNumGuilds() do
-                local guildId = GetGuildId(i)
-                if lib:IsGuildEnabled(guildId) then
-                    internal.RecordCurrentKiosk(guildId)
-                    internal.ScheduleUpdate(guildId)
-                end
+    EVENT_MANAGER:RegisterForEvent(name, EVENT_GUILD_TRADER_HIRED_UPDATED, function()
+        for i = 1, GetNumGuilds() do
+            local guildId = GetGuildId(i)
+            if lib:IsGuildEnabled(guildId) then
+                internal.RecordCurrentKiosk(guildId)
+                internal.ScheduleUpdate(guildId)
             end
-        end)
-    end
+        end
+    end)
 end
 
 local function OnAddOnLoaded(_, addonName)

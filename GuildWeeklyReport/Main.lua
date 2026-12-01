@@ -43,11 +43,7 @@ local function ApplyDefaults(target, defaults)
 end
 
 function GWR.Print(text)
-    if CHAT_ROUTER and CHAT_ROUTER.AddSystemMessage then
-        CHAT_ROUTER:AddSystemMessage("|c3fa9f5[" .. L.CHAT_PREFIX .. "]|r " .. text)
-    else
-        d("[" .. L.CHAT_PREFIX .. "] " .. text)
-    end
+    CHAT_ROUTER:AddSystemMessage("|c3fa9f5[" .. L.CHAT_PREFIX .. "]|r " .. text)
 end
 
 ---------------------------------------------------------------------------
@@ -105,7 +101,7 @@ function GWR.ClearSavedMessage(guildId, weekKey)
 end
 
 function GWR.GetMotdMaxLength()
-    return MAX_GUILD_MOTD_LENGTH or 1000
+    return MAX_GUILD_MOTD_LENGTH
 end
 
 ---------------------------------------------------------------------------

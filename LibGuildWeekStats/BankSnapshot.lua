@@ -7,14 +7,6 @@ local internal = lib.internal
 local snapshotRunning = false
 local snapshotCounter = 0
 
-local function GetBankGold()
-    if CURRENCY_LOCATION_GUILD_BANK then
-        local ok, amount = pcall(GetCurrencyAmount, CURT_MONEY, CURRENCY_LOCATION_GUILD_BANK)
-        if ok then return amount end
-    end
-    return nil
-end
-
 --- Takes a snapshot of the currently opened guild bank (asynchronous).
 --- callback(guildId, snapshot) is called when done.
 function lib:TakeBankSnapshot(callback)
@@ -42,7 +34,7 @@ function lib:TakeBankSnapshot(callback)
         items = 0,
         value = 0,
         unpriced = 0,
-        gold = GetBankGold(),
+        gold = GetCurrencyAmount(CURT_MONEY, CURRENCY_LOCATION_GUILD_BANK),
         sources = {},
     }
 
