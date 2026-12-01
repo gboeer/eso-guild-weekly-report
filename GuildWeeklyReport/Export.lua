@@ -1,6 +1,6 @@
--- Guild Weekly Report - CSV export of the trader bid history
--- Addons cannot write files, so the CSV text is shown in a window to copy (Ctrl+A, Ctrl+C)
--- and paste into a text file or spreadsheet. Long exports are split into pages.
+-- Guild Weekly Report - copy window for exports (bid history as CSV, guild message as Discord Markdown)
+-- Addons cannot write files or reach other programs, so the text is shown in a window to copy (Ctrl+C)
+-- and paste elsewhere. Long texts are split into pages.
 
 local GWR = GuildWeeklyReport
 local L = GWR.L
@@ -10,8 +10,10 @@ local WM = WINDOW_MANAGER
 local WINDOW_WIDTH = 760
 local WINDOW_HEIGHT = 600
 local PADDING = 16
--- characters per page; edit boxes get slow and may cut text with very long contents
+-- characters per CSV page; edit boxes get slow and may cut text with very long contents
 local MAX_PAGE_CHARS = 20000
+-- Discord allows 2000 characters per message (without Nitro)
+local DISCORD_MESSAGE_CHARS = 2000
 
 local COLOR_MUTED = "|c999999"
 
@@ -22,6 +24,33 @@ local HEADER = {
 
 local controls = {}
 local state = { pages = {}, page = 1 }
+
+--- Splits lines into pages of at most maxChars characters, each page starting with the header if given.
+--- Lines are never split, so a page is only longer than maxChars if a single line is.
+local function Paginate(lines, maxChars, header)
+    local Length = ZoUTF8StringLength
+    local pages = {}
+    local current, length
+    local function NewPage()
+        current = { header }
+        length = header and Length(header) or -1 -- -1: the first line needs no line break
+    end
+    NewPage()
+    local base = #current
+    for _, line in ipairs(lines) do
+        local lineLength = Length(line) + 1
+        if length + lineLength > maxChars and #current > base then
+            pages[#pages + 1] = table.concat(current, "\n")
+            NewPage()
+        end
+        current[#current + 1] = line
+        length = length + lineLength
+    end
+    if #current > base then
+        pages[#pages + 1] = table.concat(current, "\n")
+    end
+    return pages
+end
 
 ---------------------------------------------------------------------------
 -- CSV
@@ -96,23 +125,56 @@ function GWR.BuildBidCsvLines(guildId)
     return lines
 end
 
--- splits the lines into pages below MAX_PAGE_CHARS, each page starting with the header
-local function Paginate(lines)
-    local header = table.concat(HEADER, GetDelimiter())
-    local pages = {}
-    local current = { header }
-    local length = #header
-    for _, line in ipairs(lines) do
-        if length + #line + 1 > MAX_PAGE_CHARS and #current > 1 then
-            pages[#pages + 1] = table.concat(current, "\n")
-            current = { header }
-            length = #header
+---------------------------------------------------------------------------
+-- Discord Markdown
+---------------------------------------------------------------------------
+
+-- removes ESO markup: colors, textures, links (keeps the link text)
+local function StripEsoMarkup(text)
+    text = text:gsub("|H.-|h(.-)|h", "%1")
+    text = text:gsub("|t.-|t", "")
+    text = text:gsub("|c%x%x%x%x%x%x", "")
+    text = text:gsub("|r", "")
+    text = text:gsub("||", "|")
+    return text
+end
+
+-- escapes characters that Discord reads as formatting (e.g. "_" in @account_names)
+local function EscapeMarkdown(text)
+    text = text:gsub("([\\*_~`])", "\\%1")
+    text = text:gsub("||", "\\|\\|")
+    return text
+end
+
+local MAX_LABEL_CHARS = 40
+
+--- Converts a guild message to Discord Markdown lines:
+--- "=== Title ===" becomes a heading, "Label: value" gets a bold label, "- item" stays a list item.
+--- Only the structure of the lines is used, so it works for every language and custom template.
+function GWR.ToDiscordMarkdown(text)
+    local lines = {}
+    text = StripEsoMarkup((text or ""):gsub("\r", ""))
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+        local title = line:match("^%s*=+%s*(.-)%s*=+%s*$")
+        local bullet = line:match("^%s*[-*]%s+(.+)$")
+        local label, separator, value = line:match("^([^:]-)(%s*:)%s+(.+)$")
+        if title and title ~= "" then
+            line = "## " .. EscapeMarkdown(title)
+        elseif bullet then
+            line = "- " .. EscapeMarkdown(bullet)
+        elseif label and label:find("%S") and ZoUTF8StringLength(label) <= MAX_LABEL_CHARS
+            and not label:find("//", 1, true) then
+            -- the separator keeps the French " :"
+            line = "**" .. EscapeMarkdown(label) .. separator .. "** " .. EscapeMarkdown(value)
+        else
+            line = EscapeMarkdown(line)
         end
-        current[#current + 1] = line
-        length = length + #line + 1
+        lines[#lines + 1] = line
     end
-    pages[#pages + 1] = table.concat(current, "\n")
-    return pages
+    while #lines > 0 and not lines[#lines]:find("%S") do
+        lines[#lines] = nil
+    end
+    return lines
 end
 
 ---------------------------------------------------------------------------
@@ -169,9 +231,10 @@ local function CreateExportWindow()
     close:SetAnchor(TOPRIGHT, window, TOPRIGHT, -8, 8)
     close:SetHandler("OnClicked", function() SCENE_MANAGER:HideTopLevel(window) end)
 
-    local info = CreateLabel("$(parent)Info", window, "ZoFontGameSmall", COLOR_MUTED .. L.EXPORT_HINT .. "|r")
+    local info = CreateLabel("$(parent)Info", window, "ZoFontGameSmall")
     info:SetAnchor(TOPLEFT, title, BOTTOMLEFT, 0, 6)
     info:SetWidth(WINDOW_WIDTH - 2 * PADDING)
+    controls.info = info
 
     local editBackdrop = WM:CreateControlFromVirtual("$(parent)EditBG", window, "ZO_EditBackdrop")
     editBackdrop:SetAnchor(TOPLEFT, info, BOTTOMLEFT, 0, 8)
@@ -199,20 +262,37 @@ local function CreateExportWindow()
     SCENE_MANAGER:RegisterTopLevel(window, false)
 end
 
---- Opens the export window with the bid history of a guild as CSV.
-function GWR.ShowBidExport(guildId)
-    if not guildId then return end
+local function ShowCopyWindow(title, hint, pages)
     if not controls.window then CreateExportWindow() end
-    local lines = GWR.BuildBidCsvLines(guildId)
-    if #lines == 0 then
-        GWR.Print(L.EXPORT_NO_BIDS)
-        return
-    end
-    state.pages = Paginate(lines)
-    controls.title:SetText(string.format(L.EXPORT_TITLE, GetGuildName(guildId)))
+    state.pages = pages
+    controls.title:SetText(title)
+    controls.info:SetText(COLOR_MUTED .. hint .. "|r")
     if controls.window:IsHidden() then
         SCENE_MANAGER:ShowTopLevel(controls.window)
     end
     ShowPage(1)
     SelectAll()
+end
+
+--- Opens the copy window with the bid history of a guild as CSV.
+function GWR.ShowBidExport(guildId)
+    if not guildId then return end
+    local lines = GWR.BuildBidCsvLines(guildId)
+    if #lines == 0 then
+        GWR.Print(L.EXPORT_NO_BIDS)
+        return
+    end
+    local header = table.concat(HEADER, GetDelimiter())
+    ShowCopyWindow(string.format(L.EXPORT_TITLE, GetGuildName(guildId)), L.EXPORT_HINT,
+        Paginate(lines, MAX_PAGE_CHARS, header))
+end
+
+--- Opens the copy window with a guild message as Discord Markdown, one page per Discord message.
+function GWR.ShowDiscordExport(guildId, text)
+    if not guildId or not text or not text:find("%S") then return end
+    local pages = Paginate(GWR.ToDiscordMarkdown(text), DISCORD_MESSAGE_CHARS)
+    if #pages == 0 then return end
+    local hint = L.DISCORD_HINT
+    if #pages > 1 then hint = hint .. " " .. L.DISCORD_SPLIT end
+    ShowCopyWindow(string.format(L.DISCORD_TITLE, GetGuildName(guildId)), hint, pages)
 end

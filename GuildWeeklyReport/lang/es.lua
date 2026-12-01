@@ -169,6 +169,10 @@ local strings = {
     EXPORT_NO_BIDS = "Todavía no hay pujas registradas para este gremio.",
     BUTTON_SET_MOTD = "Como MdD",
     BUTTON_CHAT = "Chat gremio",
+    BUTTON_DISCORD = "Discord",
+    DISCORD_TITLE = "Mensaje de Discord - %s",
+    DISCORD_HINT = "El mensaje del gremio en Markdown de Discord (título, etiquetas en negrita). Pulsa Ctrl+C para copiar el texto seleccionado y pégalo en un canal de Discord.",
+    DISCORD_SPLIT = "Discord permite 2000 caracteres por mensaje, así que el texto se divide en páginas: publica un mensaje por página.",
     BUTTON_BIDS = "Pujas",
     BUTTON_SETTINGS = "Ajustes",
 

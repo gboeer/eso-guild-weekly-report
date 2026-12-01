@@ -5,7 +5,7 @@ local L = GWR.L
 local LGWS = LibGuildWeekStats
 local WM = WINDOW_MANAGER
 
-local WINDOW_WIDTH = 780
+local WINDOW_WIDTH = 880
 local WINDOW_HEIGHT = 780
 local PADDING = 16
 local GOLD_ICON = "|t16:16:EsoUI/Art/currency/currency_gold.dds|t"
@@ -317,6 +317,10 @@ local function OnChat()
     end
 end
 
+local function OnDiscord()
+    GWR.ShowDiscordExport(GWR.GetSelectedGuildId(), controls.edit:GetText())
+end
+
 local function RegisterDialog()
     ESO_Dialogs["GUILDWEEKLYREPORT_CONFIRM_MOTD"] = {
         title = { text = L.DIALOG_MOTD_TITLE },
@@ -442,7 +446,8 @@ function GWR.CreateWindow()
     controls.charCount = charCount
 
     -- buttons
-    local buttonWidth = 118
+    local BUTTON_COUNT = 7
+    local buttonWidth = zo_floor((WINDOW_WIDTH - 2 * PADDING - (BUTTON_COUNT - 1) * 8) / BUTTON_COUNT)
     local regenerate = CreateButton("$(parent)Regenerate", window, L.BUTTON_REGENERATE, buttonWidth, function()
         LGWS:ClearPriceCache()
         GWR.RefreshWindow(true)
@@ -458,13 +463,16 @@ function GWR.CreateWindow()
     local chat = CreateButton("$(parent)Chat", window, L.BUTTON_CHAT, buttonWidth, OnChat)
     chat:SetAnchor(LEFT, setMotd, RIGHT, 8, 0)
 
+    local discord = CreateButton("$(parent)Discord", window, L.BUTTON_DISCORD, buttonWidth, OnDiscord)
+    discord:SetAnchor(LEFT, chat, RIGHT, 8, 0)
+
     local settings = CreateButton("$(parent)Settings", window, L.BUTTON_SETTINGS, buttonWidth, function()
         GWR.OpenSettings()
     end)
     local bids = CreateButton("$(parent)Bids", window, L.BUTTON_BIDS, buttonWidth, function()
         GWR.ToggleBidWindow(true)
     end)
-    bids:SetAnchor(LEFT, chat, RIGHT, 8, 0)
+    bids:SetAnchor(LEFT, discord, RIGHT, 8, 0)
 
     settings:SetAnchor(LEFT, bids, RIGHT, 8, 0)
 

@@ -171,6 +171,10 @@ GuildWeeklyReport.L = {
     EXPORT_NO_BIDS = "No bids recorded for this guild yet.",
     BUTTON_SET_MOTD = "Set as MotD",
     BUTTON_CHAT = "Guild chat",
+    BUTTON_DISCORD = "Discord",
+    DISCORD_TITLE = "Discord message - %s",
+    DISCORD_HINT = "The guild message as Discord Markdown (heading, bold labels). Press Ctrl+C to copy the selected text and paste it into a Discord channel.",
+    DISCORD_SPLIT = "Discord allows 2000 characters per message, so the text is split into pages: post one message per page.",
     BUTTON_BIDS = "Bids",
     BUTTON_SETTINGS = "Settings",
 

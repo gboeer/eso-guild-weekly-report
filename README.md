@@ -17,7 +17,7 @@ This repository contains two add-ons, which are published separately on ESOUI:
 
 ## What it is for
 
-1. **Write the weekly guild message in seconds.** Right after the trader flip, the message for last week is already drafted: where the new trader stands, what it cost, how much the guild made last week and how much gold was donated to the guild bank. The text comes from a template you can edit, and you post it as the message of the day or in guild chat.
+1. **Write the weekly guild message in seconds.** Right after the trader flip, the message for last week is already drafted: where the new trader stands, what it cost, how much the guild made last week and how much gold was donated to the guild bank. The text comes from a template you can edit, and you post it as the message of the day or in guild chat. For Discord, the **Discord** button turns the message into Discord Markdown to copy and paste.
 2. **Keep track of trader bids.** Bids in ESO are hidden and prices differ hugely between traders and locations. The only way to estimate what a trader costs is to remember your own winning and losing bids. The add-on records every bid per trader and per week, and shows which bids won, were outbid or were not evaluated. The bid history is kept permanently (LibHistoire only caches the guild history for a limited time) and can be exported as CSV.
 3. **Statistics for the guild master.** Top sellers and top items, sales by item type (weapons, armor, jewelry, consumables, materials, ... with sub categories), the total value of the guild bank, guild tax, donations and withdrawals.
 

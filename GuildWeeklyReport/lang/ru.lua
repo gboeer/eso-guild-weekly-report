@@ -170,6 +170,10 @@ local strings = {
     EXPORT_NO_BIDS = "Для этой гильдии ещё нет записанных ставок.",
     BUTTON_SET_MOTD = "В сообщ. дня",
     BUTTON_CHAT = "Чат гильдии",
+    BUTTON_DISCORD = "Discord",
+    DISCORD_TITLE = "Сообщение для Discord - %s",
+    DISCORD_HINT = "Сообщение гильдии в формате Markdown для Discord (заголовок, жирные подписи). Нажмите Ctrl+C, чтобы скопировать выделенный текст, и вставьте его в канал Discord.",
+    DISCORD_SPLIT = "Discord допускает 2000 символов в сообщении, поэтому текст разбит на страницы: публикуйте по одному сообщению на страницу.",
     BUTTON_BIDS = "Ставки",
     BUTTON_SETTINGS = "Настройки",
 

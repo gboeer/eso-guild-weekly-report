@@ -169,6 +169,10 @@ local strings = {
     EXPORT_NO_BIDS = "Für diese Gilde wurden noch keine Gebote aufgezeichnet.",
     BUTTON_SET_MOTD = "Als MotD",
     BUTTON_CHAT = "Gildenchat",
+    BUTTON_DISCORD = "Discord",
+    DISCORD_TITLE = "Discord-Nachricht - %s",
+    DISCORD_HINT = "Die Gildennachricht als Discord-Markdown (Überschrift, fette Bezeichnungen). Mit Strg+C den markierten Text kopieren und in einen Discord-Kanal einfügen.",
+    DISCORD_SPLIT = "Discord erlaubt 2000 Zeichen pro Nachricht, daher ist der Text auf Seiten aufgeteilt: pro Seite eine Nachricht posten.",
     BUTTON_BIDS = "Gebote",
     BUTTON_SETTINGS = "Einstellungen",
 

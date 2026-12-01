@@ -169,6 +169,10 @@ local strings = {
     EXPORT_NO_BIDS = "Aucune enchère enregistrée pour cette guilde.",
     BUTTON_SET_MOTD = "Comme MdJ",
     BUTTON_CHAT = "Disc. guilde",
+    BUTTON_DISCORD = "Discord",
+    DISCORD_TITLE = "Message Discord - %s",
+    DISCORD_HINT = "Le message de guilde en Markdown Discord (titre, libellés en gras). Ctrl+C copie le texte sélectionné, à coller dans un salon Discord.",
+    DISCORD_SPLIT = "Discord autorise 2000 caractères par message, le texte est donc réparti sur plusieurs pages : publiez un message par page.",
     BUTTON_BIDS = "Enchères",
     BUTTON_SETTINGS = "Paramètres",
 
