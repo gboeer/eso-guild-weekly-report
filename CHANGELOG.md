@@ -12,4 +12,4 @@ First release of LibGuildWeekStats and Guild Weekly Report.
 - CSV export of all recorded bids (`/gwr export` or the button in the bid window), with configurable delimiter.
 - Guild bank value, calculated when the bank is opened (Master Merchant prices).
 - Message of the day and guild chat generator based on templates.
-- English, German and French localization.
+- English, German, French, Spanish and Russian localization.

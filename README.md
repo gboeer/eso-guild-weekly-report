@@ -1,6 +1,6 @@
 # Guild Weekly Report
 
-**English** | [Deutsch](README.de.md) | [Français](README.fr.md)
+**English** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md)
 
 Elder Scrolls Online add-ons for trading guild leaders. They collect weekly statistics for your guild and turn them into a ready-to-post guild message.
 
@@ -21,7 +21,7 @@ This repository contains two add-ons, which are published separately on ESOUI:
 2. **Keep track of trader bids.** Bids in ESO are hidden and prices differ hugely between traders and locations. The only way to estimate what a trader costs is to remember your own winning and losing bids. The add-on records every bid per trader and per week, and shows which bids won, were outbid or were not evaluated. The bid history is kept permanently (LibHistoire only caches the guild history for a limited time) and can be exported as CSV.
 3. **Statistics for the guild master.** Top sellers and top items, sales by item type (weapons, armor, jewelry, consumables, materials, ... with sub categories), the total value of the guild bank, guild tax, donations and withdrawals.
 
-Available in **English**, **German** and **French**.
+Available in **English**, **German**, **French**, **Spanish** and **Russian**.
 
 ## Requirements
 
@@ -72,7 +72,7 @@ After a change, run `/reloadui` in the game.
 
 ### Translations
 
-All texts are in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` is always loaded and defines every key. Other languages (`de.lua`, `fr.lua`) only override the keys they translate. To add a language, copy `de.lua` to `<code>.lua` (for example `es.lua`) and translate the values.
+All texts are in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` is always loaded and defines every key. Other languages (`de.lua`, `fr.lua`, `es.lua`, `ru.lua`) only override the keys they translate. To add a language, copy `de.lua` to `<code>.lua` (for example `jp.lua`) and translate the values.
 
 ### Releases
 

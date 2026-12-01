@@ -1,6 +1,6 @@
 # Guild Weekly Report
 
-[English](README.md) | [Deutsch](README.de.md) | **Français**
+[English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md)
 
 Add-ons pour Elder Scrolls Online destinés aux responsables de guildes marchandes. Ils collectent les statistiques hebdomadaires de votre guilde et en font un message de guilde prêt à publier.
 
@@ -21,7 +21,7 @@ Ce dépôt contient deux add-ons, publiés séparément sur ESOUI :
 2. **Suivre les enchères de marchand.** Dans ESO, les enchères sont cachées et les prix varient énormément selon le marchand et le lieu. La seule façon d'estimer le prix d'un marchand est de garder en mémoire ses propres enchères remportées et surenchéries. L'add-on enregistre chaque enchère par marchand et par semaine, et indique lesquelles ont été remportées, surenchéries ou non évaluées. L'historique des enchères est conservé de façon permanente (LibHistoire ne garde l'historique de guilde que pour une durée limitée) et peut être exporté en CSV.
 3. **Des statistiques pour le maître de guilde.** Meilleurs vendeurs et meilleurs objets, ventes par type d'objet (armes, armures, bijoux, consommables, matériaux, ... avec sous-catégories), valeur totale de la banque de guilde, taxe de guilde, dons et retraits.
 
-Disponible en **anglais**, **allemand** et **français**.
+Disponible en **anglais**, **allemand**, **français**, **espagnol** et **russe**.
 
 ## Prérequis
 
@@ -72,7 +72,7 @@ Après une modification, lancez `/reloadui` dans le jeu.
 
 ### Traductions
 
-Tous les textes se trouvent dans [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` est toujours chargé et définit chaque clé. Les autres langues (`de.lua`, `fr.lua`) ne remplacent que les clés qu'elles traduisent. Pour ajouter une langue, copiez `de.lua` en `<code>.lua` (par exemple `es.lua`) et traduisez les valeurs.
+Tous les textes se trouvent dans [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` est toujours chargé et définit chaque clé. Les autres langues (`de.lua`, `fr.lua`, `es.lua`, `ru.lua`) ne remplacent que les clés qu'elles traduisent. Pour ajouter une langue, copiez `de.lua` en `<code>.lua` (par exemple `jp.lua`) et traduisez les valeurs.
 
 ### Versions
 

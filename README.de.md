@@ -1,6 +1,6 @@
 # Guild Weekly Report
 
-[English](README.md) | **Deutsch** | [Français](README.fr.md)
+[English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md)
 
 Add-ons für Elder Scrolls Online für Leiter von Handelsgilden. Sie sammeln wöchentliche Statistiken eurer Gilde und machen daraus eine fertige Gildennachricht.
 
@@ -21,7 +21,7 @@ Dieses Repository enthält zwei Add-ons, die auf ESOUI getrennt veröffentlicht 
 2. **Den Überblick über die Händlergebote behalten.** Gebote sind in ESO verdeckt, und die Preise unterscheiden sich je nach Händler und Ort enorm. Die einzige Möglichkeit abzuschätzen, was ein Händler kostet, ist sich die eigenen erfolgreichen und überbotenen Gebote zu merken. Das Add-on zeichnet jedes Gebot pro Händler und Woche auf und zeigt, welche Gebote erfolgreich waren, überboten oder nicht ausgewertet wurden. Der Gebotsverlauf wird dauerhaft gespeichert (LibHistoire speichert den Gildenverlauf nur für begrenzte Zeit) und kann als CSV exportiert werden.
 3. **Statistiken für die Gildenleitung.** Top-Verkäufer und Top-Artikel, Verkäufe nach Gegenstandsart (Waffen, Rüstung, Schmuck, Verbrauchsgüter, Materialien, ... mit Unterkategorien), der Gesamtwert der Gildenbank, Gildensteuer, Spenden und Abhebungen.
 
-Verfügbar auf **Englisch**, **Deutsch** und **Französisch**.
+Verfügbar auf **Englisch**, **Deutsch**, **Französisch**, **Spanisch** und **Russisch**.
 
 ## Voraussetzungen
 
@@ -72,7 +72,7 @@ Nach einer Änderung im Spiel `/reloadui` ausführen.
 
 ### Übersetzungen
 
-Alle Texte liegen in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` wird immer geladen und definiert jeden Schlüssel. Andere Sprachen (`de.lua`, `fr.lua`) überschreiben nur die Schlüssel, die sie übersetzen. Für eine neue Sprache `de.lua` nach `<Code>.lua` kopieren (zum Beispiel `es.lua`) und die Werte übersetzen.
+Alle Texte liegen in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua` wird immer geladen und definiert jeden Schlüssel. Andere Sprachen (`de.lua`, `fr.lua`, `es.lua`, `ru.lua`) überschreiben nur die Schlüssel, die sie übersetzen. Für eine neue Sprache `de.lua` nach `<Code>.lua` kopieren (zum Beispiel `jp.lua`) und die Werte übersetzen.
 
 ### Releases
 
