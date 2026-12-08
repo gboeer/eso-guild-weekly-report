@@ -109,7 +109,7 @@ Alle Texte liegen in [`GuildWeeklyReport/lang`](GuildWeeklyReport/lang). `en.lua
 .\tools\build-release.ps1
 ```
 
-Das erstellt pro Add-on ein Zip in `dist/` (zum Beispiel `GuildWeeklyReport-1.1.0.zip`). Jedes Zip enthält nur den Add-on-Ordner, wie ESOUI es erwartet. Die Version wird aus der Zeile `## Version:` des jeweiligen Manifests gelesen. Vor einem Release:
+Das erstellt pro Add-on ein Zip in `dist/` (zum Beispiel `GuildWeeklyReport-1.2.0.zip`). Jedes Zip enthält nur den Add-on-Ordner, wie ESOUI es erwartet. Die Version wird aus der Zeile `## Version:` des jeweiligen Manifests gelesen. Vor einem Release:
 
 1. `## Version:` und `## AddOnVersion:` im Manifest erhöhen, außerdem `GWR.version` in `Main.lua` bzw. `lib.version` in `Core.lua`.
 2. `## APIVersion:` auf die aktuelle API-Version des Spiels setzen (`/script d(GetAPIVersion())`). Nur die ersten beiden Zahlen werden gelesen.

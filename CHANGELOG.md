@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - 2026-12-08
 
 - Bid history at the trader: when you bid on a guild trader, a panel below the game's bid dialog shows the selected guild's last bid on this trader with its result, the highest outbid bid and the price range it was won for (keyboard UI).
 - LibGuildWeekStats: new `lib:GetTraderBidStats(guildId, kioskName)`; trader statistics include the last bid with a known result.

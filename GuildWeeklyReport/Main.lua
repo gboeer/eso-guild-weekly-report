@@ -7,7 +7,7 @@ local LGWS = LibGuildWeekStats
 GWR.name = "GuildWeeklyReport"
 GWR.displayName = "Guild Weekly Report"
 GWR.author = "gboeer"
-GWR.version = "1.1.0"
+GWR.version = "1.2.0"
 
 local DEFAULTS = {
     settings = {
