@@ -15,6 +15,7 @@ Main.lua
 Window.lua
 BidWindow.lua
 Export.lua
+KioskBidInfo.lua
 Settings.lua
 bindings.xml
 

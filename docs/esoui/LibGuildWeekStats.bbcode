@@ -24,6 +24,7 @@ Collected per guild and trader week:
 local lib = LibGuildWeekStats
 lib:BuildWeekReport(guildId, timestampInWeek, options, callback) -- full report of a trader week
 lib:GetBidAnalysis(guildId)                                       -- bids by week and by trader
+lib:GetTraderBidStats(guildId, kioskName)                        -- bid statistics for one trader
 lib:GetItemPrice(itemLink)                                        -- price, source ("MM", "TTC", "NPC", ...)
 lib:GetWeekRange(timestamp) / lib:GetWeekKey(timestamp)           -- trader week helpers
 lib:IsGuildEnabled(guildId) / lib:SetGuildEnabled(guildId, true|false|nil)

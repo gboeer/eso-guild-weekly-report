@@ -253,6 +253,7 @@ end
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(GWR.name .. "Activated", EVENT_PLAYER_ACTIVATED)
     GWR.InitializeSettings()
+    GWR.InitializeKioskBidInfo()
 end
 
 local function OnAddOnLoaded(_, addonName)
