@@ -58,10 +58,19 @@ local function BuildText(guildId)
     return table.concat(lines, "\n")
 end
 
+-- The panel is a window of its own that is only placed below the dialog. As a child of the dialog it
+-- would be part of the dialog's size, and the dialog resizes to fit its children: anchoring a child
+-- below the dialog's bottom edge makes that endless ("Too many anchors processed").
 local function CreatePanel(dialogControl)
-    panel = WM:CreateControl("GuildWeeklyReportKioskBidInfo", dialogControl, CT_CONTROL)
+    panel = WM:CreateTopLevelWindow("GuildWeeklyReportKioskBidInfo")
+    panel:SetDrawLayer(DL_OVERLAY)
+    panel:SetDrawTier(DT_HIGH)
+    panel:SetHidden(true)
     panel:SetAnchor(TOPLEFT, dialogControl, BOTTOMLEFT, 0, 6)
     panel:SetAnchor(TOPRIGHT, dialogControl, BOTTOMRIGHT, 0, 6)
+
+    -- close together with the dialog
+    dialogControl:SetHandler("OnHide", function() panel:SetHidden(true) end, GWR.name)
 
     local bg = WM:CreateControlFromVirtual("$(parent)BG", panel, "ZO_DefaultBackdrop")
     bg:SetAnchorFill(panel)
@@ -98,6 +107,9 @@ function GWR.InitializeKioskBidInfo()
     -- when the conversation ends, because the bid dialog only opens after it.
     EVENT_MANAGER:RegisterForEvent(GWR.name .. "KioskChatter", EVENT_CHATTER_BEGIN, RememberTrader)
     EVENT_MANAGER:RegisterForEvent(GWR.name .. "KioskBid", EVENT_GUILD_KIOSK_CONSIDER_BID_START, RememberTrader)
+    EVENT_MANAGER:RegisterForEvent(GWR.name .. "KioskBidStop", EVENT_GUILD_KIOSK_CONSIDER_BID_STOP, function()
+        if panel then panel:SetHidden(true) end
+    end)
 
     SecurePostHook(dialog, "OnGuildSelected", Update)
 end
